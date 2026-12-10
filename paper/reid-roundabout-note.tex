@@ -1,0 +1,197 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amssymb}
+\usepackage[textwidth=5.65in,textheight=8.55in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem*{criterion}{Theorem}
+\theoremstyle{definition}
+\newtheorem*{example}{Example}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathcal F}
+\newcommand{\M}{\mathcal M}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title[Reid's roundabout theorem and one-sided dense points]{Reid's roundabout theorem on time scales: one-sided dense points matter}
+\author{John M. Davis}
+\date{Draft of December 9, 2026}
+\hypersetup{pdfauthor={John M. Davis},pdftitle={Reid's roundabout theorem on time scales: one-sided dense points matter}}
+\begin{document}
+\maketitle
+
+\noindent
+Bohner and Peterson~\cite[Theorem~7.43]{BP} state Reid's roundabout theorem
+for the symplectic dynamic system
+\[
+ z^\Delta=S(t)z,\qquad
+ S=\begin{pmatrix}A&B\\ C&D\end{pmatrix},\qquad z=\begin{pmatrix}x\\ u\end{pmatrix},
+ \tag{7.2}
+\]
+without proof, citing Hilscher~\cite{H}. The theorem says that four conditions
+are equivalent:
+\begin{itemize}
+\item[(i)] the quadratic functional \(\F\) is positive definite;
+\item[(ii)] (7.2) is disconjugate on \([a,b]\);
+\item[(iii)] there is a conjoined basis with no focal points;
+\item[(iv)] the Riccati equation (7.11) has a suitable Hermitian solution.
+\end{itemize}
+The book takes ``dense'' in the sense of Definition~1.1, that is, both left-dense
+and right-dense. This reading enters both the disconjugacy of Definition~7.39
+and the dense normality of Definition~7.42. Hilscher, however, calls a point
+dense if it is left-dense \emph{or} right-dense~\cite[Section~2]{H}.
+
+Does the theorem survive the book's two-sided reading? We show that it does
+not: the implication (ii)~\(\Rightarrow\)~(i) fails on
+\(\T=[0,1]\cup\{2\}\). The trouble is a single point, \(t=1\), which is left-dense
+but right-scattered. The principal solution may vanish at such a point without
+creating a focal point in the sense of Definition~7.39, yet the functional loses
+positivity. We then prove a corrected statement. Its new direction,
+(ii)~\(\Rightarrow\)~(i), needs only one added hypothesis, and the equivalence of
+(i), (iii) and (iv) needs no normality at all.
+
+\begin{example}
+Let \(\T=[0,1]\cup\{2\}\), \(a=0\), \(b=2\). Write \(x^{\Delta\Delta}+\pi^2x^\sigma=0\)
+as (7.2) with
+\[
+ A=0,\qquad B=1,\qquad C=-\pi^2,\qquad D=-\mu\pi^2.
+\]
+Then \(\F(z)=\int_0^2\bigl(u^2-\pi^2(x^\sigma)^2\bigr)(t)\,\Delta t\).
+
+\emph{The system is dense normal.} Because \(B=1\), a solution with \(x\equiv0\) on
+\([0,s)\) with \(s\) left-dense has \(u=x^\Delta\equiv0\) there, and therefore
+vanishes identically.
+
+\emph{The system is disconjugate in the sense of Definition~7.39.} The principal
+solution at \(0\) is
+\[
+ \hat X(t)=-\frac{\sin\pi t}{\pi},\qquad \hat U(t)=-\cos\pi t\qquad(0\le t\le1),
+\]
+and \(\hat X(2)=\hat X(1)+\mu(1)\hat U(1)=1\). It checks each condition as follows.
+\begin{itemize}
+\item The two-sided dense points of \((0,2]\) are the points of \((0,1)\), and
+\(\hat X\ne0\) there.
+\item At \(t=1\), \(\operatorname{Ker}\hat X(2)=\{0\}\subseteq\operatorname{Ker}\hat X(1)\).
+\item \(\hat X(1)\hat X^\dagger(2)B(1)=0\ge0\).
+\item At every other point of \((0,2)\), \(\hat X\hat X^\dagger B=1\ge0\).
+\end{itemize}
+
+\emph{The functional is not positive definite.} Put \(x(t)=\sin\pi t\) and
+\(u(t)=\pi\cos\pi t\) on \([0,1)\), with \(u(1)=0\) and \(x(2)=0\). Then \(z=(x;u)\) is
+admissible, \(x(0)=x(2)=0\) and \(x\not\equiv0\). The jump from \(1\) to \(2\)
+contributes \(\mu(1)\bigl(u(1)^2-\pi^2x(2)^2\bigr)=0\), so
+\[
+ \F(z)=\pi^2\int_0^1(\cos^2\pi t-\sin^2\pi t)\,dt=0.
+\]
+\end{example}
+
+So every hypothesis of Theorem~7.43, as printed, holds and (ii) holds, but (i)
+fails. Since (i)~\(\Leftrightarrow\)~(iii) holds unconditionally (below), (iii)
+fails too. Under Hilscher's convention the point \(1\) is dense, \(\hat X(1)=0\) is
+a focal point, and there is no contradiction with~\cite{H}.
+
+In the statement below, condition (iii) asks for a conjoined basis \((X;U)\) with
+\(X\) invertible on \([a,b]\cap\T\) and \(X(X^\sigma)^{-1}B\ge0\) on
+\([a,b)\cap\T\). Condition (iv) asks for a Hermitian solution \(Q\) of (7.11) on
+\([a,b]\) with \(I+\mu(A+BQ)\) invertible and
+\((I+\mu(A+BQ))^{-1}B\ge0\) on \([a,b)\). This is our reading of intervals that
+are garbled in the printed statement. \((\hat X;\hat U)\) denotes the principal
+solution at \(a\).
+
+\begin{criterion}
+Let \(a<b\) be points of \(\T\), and let (7.2) be a symplectic system with
+rd-continuous real or complex coefficients.
+\begin{enumerate}
+\item[(1)] Conditions (i), (iii) and (iv) are equivalent, with no normality
+hypothesis.
+\item[(2)] Suppose \(\F\) is positive definite. Suppose also that (7.2) is dense normal on
+\([a,s]\) for every \(s\in(a,b]\) with \(\rho(s)=s\) or \(\sigma(s)=s\). Then (7.2) is
+disconjugate on \([a,b]\). Moreover, \(\hat X(t)\) is invertible at every
+\(t\in(a,b]\) that is left-dense or right-dense.
+\item[(3)] Conversely, suppose (7.2) is disconjugate on \([a,b]\) and \(\hat X(t)\)
+is invertible at every \(t\in(a,b]\) that is left-dense or right-dense. Then \(\F\)
+is positive definite. No normality is needed here.
+\end{enumerate}
+Under the normality hypothesis in (2), \(\F\) is therefore positive definite if
+and only if (7.2) is disconjugate and \(\hat X\) is invertible at the one-sided
+dense points of \((a,b]\). The example shows that this second condition cannot be
+dropped.
+\end{criterion}
+
+\begin{proof}[Sketch]
+\emph{Picone's identity.} Let \(Q\) be a Hermitian solution of (7.11). If
+\(w=u-Qx\) and \(Bw=(I+\mu(A+BQ))v\), then
+\(z^*(S^*\M+\M S+\mu S^*\M S)z-(x^*Qx)^\Delta=w^*v\). Integrating this gives
+(iv)~\(\Rightarrow\)~(i), and \(Q=UX^{-1}\) gives (iii)~\(\Leftrightarrow\)~(iv).
+
+\emph{(i)~\(\Rightarrow\)~(iii).} Hilscher derives (iii) from (ii) with the
+perturbed basis \(X(a)=\varepsilon I\), \(U(a)=I\). That argument goes through
+general boundary conditions and the extended Picone identity. We start from (i)
+instead, using two facts.
+\begin{itemize}
+\item A Wronskian argument shows that every \(x(a)\) reachable by an admissible
+pair with \(x(b)=0\) lies in \(\operatorname{Im}\check X(a)\), where \(\check X\) is
+the principal solution at \(b\).
+\item It follows that \(\F(z)+\abs{x(a)}^2/\varepsilon>0\) for small
+\(\varepsilon\).
+\end{itemize}
+Cutoff and one-jump test pairs, together with a Legendre lemma, then give (iii).
+The Legendre lemma says that \(\F>0\) forces \(B(t)\ge0\) at right-dense \(t\)
+where \(X(t)\) is invertible. Its proof does not use polynomial test functions.
+It uses piecewise constant controls \(w=c_k\,(\det X^\sigma)\,d\) on \(n+1\) short
+intervals, which keep \(\operatorname{adj}X^\sigma\) rd-continuous.
+
+\emph{(2).} At one-sided dense points, normality and \(\F>0\) make \(\hat X(t)\)
+invertible. The same test pairs give the kernel and positivity conditions of
+Definition~7.39.
+
+\emph{(3).} Let \(P(t)=x^*(t)\hat U(t)\hat X^\dagger(t)x(t)\). At a right-scattered
+\(t\), a Picone step with the Moore--Penrose inverse gives
+\[
+ \mu\cdot(\text{integrand})(t)=P(\sigma(t))-P(t)+\mu\,
+   w^*\hat X(\hat X^\sigma)^\dagger Bw,\qquad w=u-\hat U\hat X^\dagger x.
+\]
+The last term is nonnegative by disconjugacy. Near points where \(\hat X\) is
+invertible, the invertible Picone identity applies. Induction on
+\([\alpha,\beta]\cap\T\) then yields
+\(P(\beta)-P(\alpha)\le\int_\alpha^\beta(\text{integrand})\,\Delta t\).
+
+At a right-dense \(a\), subtract the associated solution and let \(\alpha\downarrow a\).
+This gives \(\F(z)\ge0\). If \(\F(z)=0\), every remainder vanishes, and a backward
+induction from \(b\) gives \(x\equiv0\). The hypothesis on one-sided dense points is
+exactly what makes \(\hat X\) invertible wherever \(\T\) accumulates.
+\end{proof}
+
+\section*{Formal verification}
+Lean 4.36.0 checked the theorem above. The formalization is in the repository
+\href{https://github.com/texasautiger/lean-reid-roundabout}{\texttt{texasautiger/lean-reid-roundabout}},
+built on AFTS revision
+\href{https://github.com/timescales-lean/TimeScales/tree/106bf36abfb8badcf1aef0431534d60c55249fb4}{\texttt{106bf36}}.
+The declarations are in the namespace \texttt{TimeScale.Symplectic}.
+\begin{itemize}
+\item \texttt{Roundabout.lean} and \texttt{RoundaboutPicone.lean} prove
+(iii)~\(\Leftrightarrow\)~(iv)~\(\Rightarrow\)~(i).
+\item \texttt{RoundaboutPerturb.lean} proves (i)~\(\Leftrightarrow\)~(iii)
+(\texttt{reid\_i\_iff\_iii}).
+\item \texttt{RoundaboutLegendre.lean} proves the Legendre lemma and part~(2).
+\item \texttt{RoundaboutJacobi.lean} proves part~(3)
+(\texttt{isPosDefSymp\_of\_isDisconjugate}) and the combined equivalence
+\begin{center}
+{\small\ttfamily reid\_i\_iff\_ii}.
+\end{center}
+\end{itemize}
+The definitions of disconjugacy and density come unchanged from AFTS, so they keep
+the book's two-sided ``dense''. The repository also proves Theorem~6.47 of~\cite{BP},
+whose proof goes through Theorem~7.43. Axiom audits of the compiled results reported
+only \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}. The
+counterexample above is recorded in the repository's notes, but it has not itself
+been formalized.
+
+\section*{Acknowledgment}
+Claude (Anthropic) assisted in developing the proofs, writing and checking the
+Lean formalization, and drafting this note.
+
+\begin{thebibliography}{2}
+\bibitem{BP} M. Bohner and A. Peterson,
+\emph{Dynamic Equations on Time Scales: An Introduction with Applications},
+Birkh\"auser, Boston, 2001, \S7.2, especially Theorem 7.43.
+\bibitem{H} R. Hilscher, Reid roundabout theorem for symplectic dynamic
+systems on time scales, \emph{Appl. Math. Optim.} \textbf{43} (2001), 129--146.
+\end{thebibliography}
+\end{document}
